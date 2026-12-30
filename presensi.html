@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link rel="stylesheet" href="index.css">
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+
+    <title>Form Presensi Karyawan - I-Presensi</title>
+
+    <!-- Smooth Scrolling CSS untuk animasi slide saat tombol diklik -->
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+    </style>
+  </head>
+  <body>
+    
+    
+  <nav>
+    <ul class="nav-flex-row">
+      <li class="nav-item">
+        <a href="index.html">Home</a>
+      </li>
+      <li class="nav-item">
+        <a href="presensi.html">Presensi</a>
+      </li>
+      <li class="nav-item">
+        <a href="dashboard.html">Dashboard Admin</a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Section Intro dengan Gambar Latar Pabrik Furniture -->
+  <section class="section-intro" style="background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;">
+    <header>
+      <h1>Presensi Karyawan</h1>
+    </header>
+    <div class="link-to-book-wrapper">
+      <a class="link-to-book" id="btn-scroll-presensi" href="#form-presensi">Ambil Foto & GPS</a>
+    </div>
+  </section>
+
+  <section class="about-section">
+    <article>
+      <h3>
+          Verifikasi Kehadiran Kerja Harian.
+      </h3>
+      <p>
+        Halaman ini digunakan oleh seluruh staf dan teknisi industri Furniture untuk mencatat jam masuk dan keluar kerja. Sistem akan secara otomatis memverifikasi lokasi peta GPS di Sukoharjo dan mengaktifkan kamera untuk pengambilan foto selfie instan sebelum data presensi dikirimkan ke server.
+      </p>
+    </article>
+  </section>
+
+  <div id="carouselExampleControls" class="carousel slide" data-ride="carousel">
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80" class="d-block w-100" alt="Sistem Verifikasi Digital">
+      </div>
+      <div class="carousel-item">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80" class="d-block w-100" alt="Karyawan Workshop Sukoharjo">
+      </div>
+      <div class="carousel-item">
+        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=80" class="d-block w-100" alt="Aktivitas Kerja">
+      </div>
+    </div>
+    <a class="carousel-control-prev" href="#carouselExampleControls" role="button" data-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="sr-only">Previous</span>
+    </a>
+    <a class="carousel-control-next" href="#carouselExampleControls" role="button" data-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="sr-only">Next</span>
+    </a>
+  </div>
+
+  <div class="container" id="form-presensi">
+    <div class="row-flex">
+      <div class="flex-column-form">
+        <h3>
+          Form Input Presensi
+        </h3>
+      <!-- Wadah Notifikasi Info dan Notifikasi Berhasil Submit -->
+      <div id="alert-presensi-info" class="alert alert-info d-none mb-3" role="alert">
+        <strong>Perhatian!</strong> Silakan pilih jenis presensi, konfirmasi titik GPS, dan ambil foto selfie Anda.
+      </div>
+      <div id="alert-notif" class="alert alert-success d-none mb-3" role="alert">
+        <strong>Presensi Berhasil!</strong> <span id="notif-detail">Data kehadiran Anda telah tersimpan.</span>
+        <div class="mt-2">
+          <a href="dashboard.html" id="btn-buka-dashboard-notif" class="btn btn-sm btn-outline-success">Cek di Dashboard Admin</a>
+        </div>
+      </div>
+      <form class="media-centered" id="presensi-form" onsubmit="return false;">
+          <div class="form-group">
+            <p>
+              Verifikasi titik lokasi GPS (Sukoharjo) dan ambil foto selfie kehadiran Anda secara langsung
+            </p>
+
+            <!-- Display Nama Karyawan Terdeteksi -->
+            <input type="text" class="form-control mb-2" id="displayName" placeholder="Nama Karyawan" readonly>
+            <input type="text" class="form-control mb-3" id="displayIdentitasIndustri" placeholder="NIK & Unit Industri" readonly>
+
+            <!-- Pilihan Jenis Presensi (Masuk / Pulang) -->
+            <select class="form-control mb-3" id="jenisPresensi" required>
+              <option value="">-- Pilih Jenis Presensi --</option>
+              <option value="Absen Masuk">Absen Masuk Kerja</option>
+              <option value="Absen Pulang">Absen Pulang Kerja</option>
+            </select>
+
+            <!-- Map Peta GPS Sukoharjo dengan Animasi Transisi Transparan -->
+            <div class="mb-3" style="overflow: hidden; border-radius: 4px;">
+              <iframe 
+                id="map-iframe"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63245.97087093258!2d110.8037305!3d-7.6811211!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a3c5a898b8431%3A0x4027a76e352f2f0!2sSukoharjo%2C%20Kabupaten%20Sukoharjo%2C%20Jawa%20Tengah!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid" 
+                width="100%" 
+                height="160" 
+                style="border:0; border-radius: 4px; transition: opacity 0.4s ease-in-out;" 
+                allowfullscreen="" 
+                loading="lazy">
+              </iframe>
+            </div>
+
+            <!-- Select Pilihan GPS (Default awal kosong) -->
+            <select class="form-control" id="exampleInputName1" required>
+              <option value="">-- Pilih Lokasi GPS Bisnis --</option>
+              <option value="combongan">Jl. Desa Combongan, Pandeyan, Jetis, Sukoharjo (-7.6900, 110.8250)</option>
+            </select>
+          </div>
+
+          <!-- Modul Live Camera Selfie -->
+          <div class="form-group text-center">
+            <video id="webcam" autoplay playsinline muted class="w-100 mb-2 border rounded" style="height: 200px; object-fit: cover; background-color: #000;"></video>
+            <canvas id="canvas" class="d-none w-100 mb-2 border rounded" style="height: 200px; object-fit: cover;"></canvas>
+            <button type="button" id="btn-take-photo" class="btn btn-secondary btn-block btn-sm mb-2">Ambil Foto Selfie</button>
+          </div>
+
+          <button type="submit" id="btn-submit-presensi" class="btn btn-primary">Submit Absensi</button>
+      </form>
+      </div>
+      <div class="opening-time">
+        <h3>
+          Status Ketentuan Absen
+        </h3>
+        <p>
+         <span>Absen Masuk: 08:00 WIB</span> 
+         <span>Toleransi Keterlambatan: 15 Menit</span>
+         <span>Absen Pulang: 16:00 WIB</span>
+        </p>
+      </div>
+      <div class="contact-adress">
+        <h3>
+          Bantuan Kendala Absen
+        </h3>
+        <p>
+          <span>Jl. Desa Combongan, Pandeyan, Jetis</span>
+          <span>Kec. Sukoharjo, Kab. Sukoharjo, Jawa Tengah 57511</span>
+          <span>Support: hrd@furniture.com</span>
+        </p>
+      </div>
+    </div>
+    </div>
+
+
+
+  <!-- Optional JavaScript -->
+  <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+  
+  <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+ 
+  <!-- Script Handler Animasi Slide Scroll, Kamera, GPS, & Real-Time Submit dengan Validasi Anti-Duplikat -->
+  <script>
+    const video = document.getElementById('webcam');
+    const canvas = document.getElementById('canvas');
+    const btnTakePhoto = document.getElementById('btn-take-photo');
+    const btnSubmit = document.getElementById('btn-submit-presensi');
+    const btnScrollPresensi = document.getElementById('btn-scroll-presensi');
+    const alertPresensiInfo = document.getElementById('alert-presensi-info');
+    const alertNotif = document.getElementById('alert-notif');
+    const notifDetail = document.getElementById('notif-detail');
+    const selectGps = document.getElementById('exampleInputName1');
+    const mapIframe = document.getElementById('map-iframe');
+    const selectJenisPresensi = document.getElementById('jenisPresensi');
+    const displayName = document.getElementById('displayName');
+    const displayIdentitasIndustri = document.getElementById('displayIdentitasIndustri');
+    const navDashboardLink = document.querySelector('nav a[href="dashboard.html"]');
+    const btnBukaDashboardNotif = document.getElementById('btn-buka-dashboard-notif');
+    
+    let isPhotoTaken = false;
+
+    function tentukanStatusPresensi(tanggalObj, jenisPresensi) {
+      const totalMenit = tanggalObj.getHours() * 60 + tanggalObj.getMinutes();
+      const jenis = String(jenisPresensi || "").toLowerCase();
+
+      if (jenis.includes("pulang")) {
+        return totalMenit < 16 * 60 ? "TERLAMBAT" : "TEPAT WAKTU";
+      }
+
+      // Absen Masuk: 08:00 WIB + toleransi 15 menit (batas 08:15 WIB = 495 menit)
+      return totalMenit > 8 * 60 + 15 ? "TERLAMBAT" : "TEPAT WAKTU";
+    }
+
+    // Event Klik "Ambil Foto & GPS" -> Animasi Smooth Slide Scroll ke Form Presensi & Notifikasi
+    btnScrollPresensi.addEventListener('click', function(e) {
+      e.preventDefault();
+      
+      const targetElement = document.getElementById('form-presensi');
+      const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - 50;
+      
+      window.scrollTo({
+        top: targetPosition,
+        behavior: 'smooth'
+      });
+
+      setTimeout(function() {
+        alertPresensiInfo.classList.remove('d-none');
+        selectJenisPresensi.focus();
+      }, 500);
+    });
+
+    // Ambil Parameter Nama & Data Industri Karyawan dari URL / localStorage (hasil submit index.html)
+    const urlParams = new URLSearchParams(window.location.search);
+    const namaDariUrl = urlParams.get('nama');
+    const namaDariStorage = localStorage.getItem('namaKaryawan');
+    const namaAktif = (namaDariUrl || namaDariStorage || "Karyawan Furniture").trim();
+    if (namaDariUrl) {
+      localStorage.setItem('namaKaryawan', namaDariUrl.trim());
+    }
+
+    const nikAktif = (localStorage.getItem('nikKaryawan') || "-").trim();
+    const unitAktif = (localStorage.getItem('unitKaryawan') || "-").trim();
+
+    displayName.value = "Karyawan: " + namaAktif;
+    displayIdentitasIndustri.value = `NIK: ${nikAktif} | Unit: ${unitAktif}`;
+
+    function sinkronkanIdentitasKeDashboard() {
+      localStorage.setItem('namaKaryawan', namaAktif);
+      if (nikAktif && nikAktif !== "-") {
+        localStorage.setItem('nikKaryawan', nikAktif);
+      }
+      if (unitAktif && unitAktif !== "-") {
+        localStorage.setItem('unitKaryawan', unitAktif);
+      }
+    }
+
+    if (navDashboardLink) {
+      navDashboardLink.addEventListener('click', sinkronkanIdentitasKeDashboard);
+    }
+    if (btnBukaDashboardNotif) {
+      btnBukaDashboardNotif.addEventListener('click', sinkronkanIdentitasKeDashboard);
+    }
+
+    // URL Peta Google Maps
+    const defaultMapUrl = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63245.97087093258!2d110.8037305!3d-7.6811211!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a3c5a898b8431%3A0x4027a76e352f2f0!2sSukoharjo%2C%20Kabupaten%20Sukoharjo%2C%20Jawa%20Tengah!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid";
+    const combonganMapUrl = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15810.74317671239!2d110.8250000!3d-7.6900000!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a3c7490000001%3A0x123456789abcdef!2sCombongan%2C%20Pandeyan%2C%20Jetis%2C%20Kec.%20Sukoharjo%2C%20Kabupaten%20Sukoharjo%2C%20Jawa%20Tengah!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid";
+
+    // Animasi Perubahan Peta GPS saat Pilihan Dipilih
+    selectGps.addEventListener('change', function() {
+      mapIframe.style.opacity = '0';
+      setTimeout(() => {
+        if (selectGps.value === 'combongan') {
+          mapIframe.src = combonganMapUrl;
+        } else {
+          mapIframe.src = defaultMapUrl;
+        }
+        mapIframe.style.opacity = '1';
+      }, 300);
+    });
+
+    // Mengaktifkan kamera depan (selfie) dengan fallback ke kamera standar bila perlu
+    function pasangStreamKamera(stream) {
+      video.srcObject = stream;
+      video.onloadedmetadata = function() {
+        video.play().catch(function() {});
+      };
+    }
+
+    function aktifkanKameraSelfie() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        return;
+      }
+      navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false })
+        .then(pasangStreamKamera)
+        .catch(function() {
+          navigator.mediaDevices.getUserMedia({ video: true, audio: false })
+            .then(pasangStreamKamera)
+            .catch(function(err) {
+              console.log("Kamera tidak dapat diakses: ", err);
+            });
+        });
+    }
+
+    aktifkanKameraSelfie();
+
+    // Mengambil foto selfie saat tombol ditekan
+    btnTakePhoto.addEventListener('click', function() {
+      if (!video.srcObject && !isPhotoTaken) {
+        aktifkanKameraSelfie();
+      }
+      if (!isPhotoTaken) {
+        const context = canvas.getContext('2d');
+        canvas.width = video.videoWidth || 640;
+        canvas.height = video.videoHeight || 480;
+        context.drawImage(video, 0, 0, canvas.width, canvas.height);
+        
+        video.classList.add('d-none');
+        canvas.classList.remove('d-none');
+        btnTakePhoto.innerText = "Foto Berhasil Diambil (Klik untuk Retake)";
+        btnTakePhoto.classList.replace('btn-secondary', 'btn-info');
+        isPhotoTaken = true;
+      } else {
+        // Mode retake (ulang foto)
+        video.classList.remove('d-none');
+        canvas.classList.add('d-none');
+        btnTakePhoto.innerText = "Ambil Foto Selfie";
+        btnTakePhoto.classList.replace('btn-info', 'btn-secondary');
+        isPhotoTaken = false;
+      }
+    });
+
+    // Event Submit Presensi dengan Validasi Anti-Duplikat per Hari
+    btnSubmit.addEventListener('click', function() {
+      if (!selectJenisPresensi.value) {
+        alert("Silakan pilih Jenis Presensi (Absen Masuk / Absen Pulang) terlebih dahulu!");
+        return;
+      }
+      if (!selectGps.value) {
+        alert("Silakan konfirmasi titik Lokasi GPS Bisnis terlebih dahulu!");
+        return;
+      }
+      if (!isPhotoTaken) {
+        alert("Silakan ambil foto selfie terlebih dahulu sebelum melakukan submit!");
+        return;
+      }
+
+      // Format Waktu & Kode Tanggal Hari Ini (YYYY-MM-DD)
+      const skrg = new Date();
+      const opsiWaktu = { 
+        weekday: 'short', year: 'numeric', month: 'short', day: 'numeric', 
+        hour: '2-digit', minute: '2-digit', timeZoneName: 'short' 
+      };
+      const waktuRealtime = skrg.toLocaleDateString('id-ID', opsiWaktu);
+      const kodeTanggalHariIni = skrg.getFullYear() + '-' + String(skrg.getMonth() + 1).padStart(2, '0') + '-' + String(skrg.getDate()).padStart(2, '0');
+      const statusKetepatan = tentukanStatusPresensi(skrg, selectJenisPresensi.value);
+
+      // Ambil data riwayat yang tersimpan di localStorage
+      let riwayat = JSON.parse(localStorage.getItem('riwayatPresensiBulanan')) || [];
+
+      // VALIDASI ANTI-DUPLIKAT: Cek apakah karyawan & jenis presensi yang sama sudah diisi pada tanggal hari ini
+      const isDuplikat = riwayat.some(item => 
+        item.nama === namaAktif && 
+        item.jenis === selectJenisPresensi.value && 
+        item.tanggalId === kodeTanggalHariIni
+      );
+
+      if (isDuplikat) {
+        alert(`Perhatian! Anda (${namaAktif}) sudah melakukan "${selectJenisPresensi.value}" untuk hari ini.`);
+        return;
+      }
+
+      // Sembunyikan alert info jika ada
+      alertPresensiInfo.classList.add('d-none');
+
+      // Simpan data presensi baru ke dalam array (termasuk NIK & Unit dari index.html agar terbaca di dashboard.html)
+      const dataBaru = {
+        nama: namaAktif,
+        nik: nikAktif,
+        unit: unitAktif,
+        jenis: selectJenisPresensi.value,
+        waktu: waktuRealtime,
+        tanggalId: kodeTanggalHariIni,
+        lokasi: "Jl. Desa Combongan Sukoharjo",
+        status: statusKetepatan
+      };
+      
+      riwayat.push(dataBaru);
+
+      // Simpan kembali array riwayat & data tunggal ke localStorage
+      localStorage.setItem('riwayatPresensiBulanan', JSON.stringify(riwayat));
+      localStorage.setItem('dataStrukPresensi', JSON.stringify(dataBaru));
+
+      // Tampilkan Notifikasi Berhasil
+      notifDetail.innerText = `${selectJenisPresensi.value} atas nama ${namaAktif} (${nikAktif} - ${unitAktif}) berhasil dicatat pada ${waktuRealtime} dengan status ${statusKetepatan}.`;
+      alertNotif.classList.remove('d-none');
+      window.scrollTo({ top: document.getElementById('form-presensi').offsetTop - 20, behavior: 'smooth' });
+    });
+  </script>
+
+  </body>
+  
+</html>

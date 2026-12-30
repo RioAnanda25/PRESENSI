@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link rel="stylesheet" href="index.css">
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+
+    <title>Sistem Presensi Bisnis Furniture - I-Presensi</title>
+
+    <!-- Smooth Scrolling CSS untuk animasi slide saat tombol diklik -->
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+    </style>
+  </head>
+  <body>
+    
+    
+  <nav>
+    <ul class="nav-flex-row">
+      <li class="nav-item">
+        <a href="index.html">Home</a>
+      </li>
+      <li class="nav-item">
+        <a href="presensi.html">Presensi</a>
+      </li>
+      <li class="nav-item">
+        <a href="dashboard.html">Dashboard Admin</a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Section Intro dengan Gambar Latar Pabrik Furniture (Beda dengan Carousel) -->
+  <section class="section-intro" style="background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;">
+    <header>
+      <h1>I-Presensi</h1>
+    </header>
+    <div class="link-to-book-wrapper">
+      <a class="link-to-book" id="btn-absen-sekarang" href="#help-form">Absen Sekarang</a>
+    </div>
+  </section>
+
+  <section class="about-section">
+    <article>
+      <h3>
+          Sistem Informasi Presensi Karyawan Industri Furniture.
+      </h3>
+      <p>
+        Platform presensi digital terkoneksi yang dirancang khusus untuk mempermudah pencatatan kehadiran karyawan di workshop, showroom, maupun kantor operasional furniture. Dilengkapi dengan fitur validasi lokasi GPS, verifikasi selfie kamera, serta rekapitulasi data secara real-time untuk mendukung efisiensi operasional bisnis Anda secara transparan dan akurat.
+      </p>
+    </article>
+  </section>
+
+  <div id="carouselExampleControls" class="carousel slide" data-ride="carousel">
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80" class="d-block w-100" alt="Produksi Furniture">
+      </div>
+      <div class="carousel-item">
+        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1200&q=80" class="d-block w-100" alt="Showroom Furniture">
+      </div>
+      <div class="carousel-item">
+        <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1200&q=80" class="d-block w-100" alt="Workshop Furniture">
+      </div>
+    </div>
+    <a class="carousel-control-prev" href="#carouselExampleControls" role="button" data-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="sr-only">Previous</span>
+    </a>
+    <a class="carousel-control-next" href="#carouselExampleControls" role="button" data-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="sr-only">Next</span>
+    </a>
+  </div>
+
+  <div class="container">
+    <div class="row-flex">
+      <div class="flex-column-form">
+        <h3>
+          Pengisian Data Presensi Industri
+        </h3>
+      <!-- Wadah Notifikasi Info dan Notifikasi Sukses Registrasi Data -->
+      <div id="alert-index-info" class="alert alert-info d-none mb-3" role="alert">
+        <strong>Perhatian!</strong> Silakan lengkapi data identitas kerja industri Anda di bawah ini terlebih dahulu.
+      </div>
+      <div id="alert-index-notif" class="alert alert-success d-none mb-3" role="alert">
+        <strong>Data Terverifikasi!</strong> Mengarahkan ke halaman presensi...
+      </div>
+      <form class="media-centered" id="help-form" onsubmit="return false;">
+          <div class="form-group">
+            <p>
+              Lengkapi data identitas karyawan industri furniture untuk mengonfirmasi kehadiran sebelum melanjutkan presensi
+            </p>
+            <input type="text" class="form-control mb-2" id="exampleInputName1" aria-describedby="nameHelp" placeholder="Nama Lengkap Karyawan" required>
+            <input type="text" class="form-control mb-2" id="inputNikIndustri" placeholder="ID / NIK Karyawan (Contoh: FRN-014)">
+            <select class="form-control" id="selectUnitIndustri">
+              <option value="" selected disabled>Pilih Unit Industri</option>
+              <option value="Produksi & Kayu (Workshop)">Produksi & Kayu (Workshop)</option>
+              <option value="Finishing & Amplas">Finishing & Amplas</option>
+              <option value="Quality Control & Gudang">Quality Control & Gudang</option>
+              <option value="Showroom & Penjualan">Showroom & Penjualan</option>
+              <option value="Administrasi & Operasional">Administrasi & Operasional</option>
+            </select>
+          </div>
+          <button type="submit" id="btn-submit-help" class="btn btn-primary">Lanjut Absen</button>
+      </form>
+      </div>
+      <div class="opening-time">
+        <h3>
+          Jam Operational Presensi
+        </h3>
+        <p>
+         <span>Absen Masuk: 08:00 WIB</span> 
+         <span>Toleransi Keterlambatan: 15 Menit</span>
+         <span>Absen Pulang: 16:00 WIB</span>
+        </p>
+      </div>
+      <div class="contact-adress">
+        <h3>
+          Kontak Perusahaan
+        </h3>
+        <p>
+          <span>Jl. Desa Combongan, Pandeyan, Jetis</span>
+          <span>Kec. Sukoharjo, Kab. Sukoharjo, Jawa Tengah 57511</span>
+          <span>Support: hrd@furniture.com</span>
+        </p>
+      </div>
+    </div>
+    </div>
+
+
+
+  <!-- Optional JavaScript -->
+  <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+  
+  <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+ 
+  <!-- Script Handler Animasi Slide Scroll, Notifikasi, & Redirect -->
+  <script>
+    const btnAbsenSekarang = document.getElementById('btn-absen-sekarang');
+    const btnSubmitHelp = document.getElementById('btn-submit-help');
+    const alertInfo = document.getElementById('alert-index-info');
+    const alertNotif = document.getElementById('alert-index-notif');
+    const inputName = document.getElementById('exampleInputName1');
+    const inputNik = document.getElementById('inputNikIndustri');
+    const selectUnit = document.getElementById('selectUnitIndustri');
+    const navDashboardLink = document.querySelector('nav a[href="dashboard.html"]');
+
+    // Event Klik "Absen Sekarang" -> Animasi Smooth Slide Scroll ke Form Pengisian Data
+    btnAbsenSekarang.addEventListener('click', function(e) {
+      e.preventDefault();
+      
+      const targetElement = document.getElementById('help-form');
+      const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - 50;
+      
+      // Animasi Smooth Scroll menggunakan API scroll
+      window.scrollTo({
+        top: targetPosition,
+        behavior: 'smooth'
+      });
+
+      // Tampilkan notifikasi petunjuk isi nama & fokuskan kursor setelah animasi scroll berjalan
+      setTimeout(function() {
+        alertInfo.classList.remove('d-none');
+        inputName.focus();
+      }, 500);
+    });
+
+    // Event Klik "Lanjut Absen" -> Simpan Data & Redirect ke presensi.html
+    btnSubmitHelp.addEventListener('click', function() {
+      if (!inputName.value) {
+        alert("Silakan masukkan Nama Lengkap Karyawan terlebih dahulu!");
+        inputName.focus();
+        return;
+      }
+
+      // Sembunyikan alert info jika ada
+      alertInfo.classList.add('d-none');
+
+      // Simpan Nama & Data Industri ke localStorage agar terbaca di presensi.html dan dashboard.html
+      localStorage.setItem('namaKaryawan', inputName.value.trim());
+      if (inputNik.value.trim()) {
+        localStorage.setItem('nikKaryawan', inputNik.value.trim());
+      } else {
+        localStorage.removeItem('nikKaryawan');
+      }
+      if (selectUnit.value) {
+        localStorage.setItem('unitKaryawan', selectUnit.value);
+      } else {
+        localStorage.removeItem('unitKaryawan');
+      }
+
+      // Tampilkan Notifikasi Sukses
+      alertNotif.classList.remove('d-none');
+      
+      // Redirect ke presensi.html dengan parameter nama
+      setTimeout(function() {
+        window.location.href = "presensi.html?nama=" + encodeURIComponent(inputName.value.trim());
+      }, 1200);
+    });
+
+    // Sinkronkan identitas yang sedang diisi ke localStorage saat berpindah ke dashboard.html
+    if (navDashboardLink) {
+      navDashboardLink.addEventListener('click', function() {
+        if (inputName.value.trim()) {
+          localStorage.setItem('namaKaryawan', inputName.value.trim());
+        }
+        if (inputNik.value.trim()) {
+          localStorage.setItem('nikKaryawan', inputNik.value.trim());
+        }
+        if (selectUnit.value) {
+          localStorage.setItem('unitKaryawan', selectUnit.value);
+        }
+      });
+    }
+  </script>
+
+  </body>
+  
+</html>

@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link rel="stylesheet" href="index.css">
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+
+    <title>Dashboard Admin Presensi - I-Presensi</title>
+
+    <!-- CSS Database Rekap Kehadiran & Mode Print Ringkas -->
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      /* Tampilan Database Rekap Kehadiran Admin */
+      .database-panel {
+        max-width: 100%;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: #ffffff;
+        color: #000;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+        font-size: 13px;
+        line-height: 1.4;
+      }
+      .db-divider {
+        border-top: 1px solid #dee2e6;
+        margin: 12px 0;
+      }
+      .table-rekap td, .table-rekap th {
+        padding: 6px 8px;
+        font-size: 12px;
+        vertical-align: middle;
+      }
+
+      /* Pengaturan Khusus Mode Print agar Rekap Database Tetap Ringkas saat Dicetak */
+      @media print {
+        nav, .section-intro, .about-section, #carouselExampleControls, .opening-time, .contact-adress, .btn-cetak, .btn-reset, .btn-logout-admin, .admin-filter-box, #admin-login-box, h3 {
+          display: none !important;
+        }
+        body {
+          background-color: #fff !important;
+        }
+        .container, .row-flex, .flex-column-form {
+          width: 100% !important;
+          margin: 0 !important;
+          padding: 0 !important;
+        }
+        .database-panel {
+          border: none !important;
+          box-shadow: none !important;
+          width: 100% !important;
+          max-width: 100% !important;
+          margin: 10px auto !important;
+          padding: 5px !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    
+    
+  <nav>
+    <ul class="nav-flex-row">
+      <li class="nav-item">
+        <a href="index.html">Home</a>
+      </li>
+      <li class="nav-item">
+        <a href="presensi.html">Presensi</a>
+      </li>
+      <li class="nav-item">
+        <a href="dashboard.html">Dashboard Admin</a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Section Intro dengan Gambar Latar Pabrik Furniture -->
+  <section class="section-intro" style="background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;">
+    <header>
+      <h1>Dashboard Admin Presensi</h1>
+    </header>
+    <div class="link-to-book-wrapper">
+      <a class="link-to-book" id="btn-scroll-struk" href="#struk-section">Lihat Data Presensi</a>
+    </div>
+  </section>
+
+  <section class="about-section">
+    <article>
+      <h3>
+          Rekapitulasi Kehadiran Resmi Karyawan.
+      </h3>
+      <p>
+        Halaman dashboard admin ini menampilkan rincian seluruh data presensi harian karyawan industri Furniture dalam bentuk database. Data yang tercantum diintegrasikan langsung dari pengisian nama karyawan serta verifikasi lokasi GPS Sukoharjo dan timestamp real-time saat submit presensi dilakukan.
+      </p>
+    </article>
+  </section>
+
+  <!-- Carousel Gambar Pabrik Furniture -->
+  <div id="carouselExampleControls" class="carousel slide" data-ride="carousel">
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80" class="d-block w-100" alt="Pabrik & Workshop Furniture">
+      </div>
+      <div class="carousel-item">
+        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1200&q=80" class="d-block w-100" alt="Showroom & Hasil Produksi Furniture">
+      </div>
+      <div class="carousel-item">
+        <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1200&q=80" class="d-block w-100" alt="Pengerjaan Kayu Industri Furniture">
+      </div>
+    </div>
+    <a class="carousel-control-prev" href="#carouselExampleControls" role="button" data-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="sr-only">Previous</span>
+    </a>
+    <a class="carousel-control-next" href="#carouselExampleControls" role="button" data-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="sr-only">Next</span>
+    </a>
+  </div>
+
+  <div class="container" id="struk-section">
+    <div class="row-flex">
+      <div class="flex-column-form">
+        <h3>
+          Dashboard Data Presensi
+        </h3>
+
+      <!-- Form Login Admin Sebelum Masuk Dashboard -->
+      <div id="admin-login-box" class="database-panel mb-3 text-left" style="max-width: 420px;">
+        <div class="font-weight-bold mb-1">Login Admin I-Presensi</div>
+        <p class="small text-muted mb-3">Silakan login terlebih dahulu untuk mengakses database presensi karyawan.</p>
+        <div id="alert-login-error" class="alert alert-danger d-none py-2 small" role="alert">
+          Username atau password admin salah!
+        </div>
+        <form id="form-login-admin" onsubmit="return false;">
+          <div class="form-group mb-2">
+            <label for="adminUsername" class="small font-weight-bold mb-1">Username Admin</label>
+            <input type="text" id="adminUsername" class="form-control form-control-sm" placeholder="" required>
+          </div>
+          <div class="form-group mb-3">
+            <label for="adminPassword" class="small font-weight-bold mb-1">Password Admin</label>
+            <input type="password" id="adminPassword" class="form-control form-control-sm" placeholder="" required>
+          </div>
+          <button type="submit" id="btn-login-admin" class="btn btn-primary btn-block btn-sm">Masuk Dashboard Admin</button>
+        </form>
+      </div>
+
+      <!-- Konten Dashboard Database (Ditampilkan Setelah Login Admin) -->
+      <div id="admin-dashboard-content" class="d-none">
+      <form class="media-centered" onsubmit="return false;">
+          <!-- Filter Admin Berdasarkan Nama Karyawan -->
+          <div class="admin-filter-box mb-3">
+            <label for="filterKaryawan" class="small font-weight-bold mb-1 d-block text-left">Filter Karyawan (Database Admin):</label>
+            <select id="filterKaryawan" class="form-control form-control-sm">
+              <option value="SEMUA">Semua Karyawan</option>
+            </select>
+          </div>
+
+          <!-- Tampilan Database Rekap Presensi Bulanan -->
+          <div class="database-panel mb-3 text-left" id="strukCard">
+            <div class="d-flex justify-content-between align-items-center flex-wrap">
+              <div>
+                <div class="font-weight-bold" style="font-size: 15px;">I-PRESENSI — DATABASE ADMIN</div>
+                <div class="small text-muted">Jl. Desa Combongan, Pandeyan, Jetis, Sukoharjo, Jawa Tengah</div>
+              </div>
+              <div class="small font-weight-bold">
+                STATUS REKAP: <span id="strukStatus">BELUM ADA DATA</span>
+              </div>
+            </div>
+
+            <div class="db-divider"></div>
+
+            <div class="row small mb-2">
+              <div class="col-md-4"><strong>CAKUPAN DATA:</strong> <span id="strukNama">SEMUA KARYAWAN</span></div>
+              <div class="col-md-4"><strong>NIK / UNIT:</strong> <span id="strukIdentitas">-</span></div>
+              <div class="col-md-4"><strong>LOKASI GPS:</strong> SUKOHARJO (TOTAL: <span id="totalAbsenCount">0</span> ENTRI)</div>
+            </div>
+
+            <div class="db-divider"></div>
+
+            <!-- Tabel Database Riwayat Presensi Bulanan Seluruh Karyawan -->
+            <div class="font-weight-bold mb-2">DATABASE RIWAYAT ABSEN BULAN INI</div>
+            <div class="table-responsive">
+              <table class="table table-bordered table-striped table-sm w-100 table-rekap mb-0">
+                <thead>
+                  <tr>
+                    <th>NO</th>
+                    <th>NAMA KARYAWAN</th>
+                    <th>NIK</th>
+                    <th>UNIT INDUSTRI</th>
+                    <th>JENIS</th>
+                    <th>WAKTU</th>
+                    <th>LOKASI</th>
+                    <th>STATUS</th>
+                  </tr>
+                </thead>
+                <tbody id="tabelRiwayatBody">
+                  <tr>
+                    <td colspan="8" class="text-center text-muted">Belum ada data presensi.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <button type="button" onclick="window.print()" class="btn btn-primary btn-block btn-cetak mb-2">Cetak Rekap Presensi Bulanan</button>
+          <button type="button" id="btn-reset-data" class="btn btn-outline-danger btn-block btn-reset btn-sm mb-2">Reset Data Bulan Ini</button>
+          <button type="button" id="btn-logout-admin" class="btn btn-outline-secondary btn-block btn-logout-admin btn-sm">Logout Admin</button>
+      </form>
+      </div>
+      </div>
+      <div class="opening-time">
+        <h3>
+          Jam Operational Presensi
+        </h3>
+        <p>
+         <span>Absen Masuk: 08:00 WIB</span> 
+         <span>Toleransi Keterlambatan: 15 Menit</span>
+         <span>Absen Pulang: 16:00 WIB</span>
+        </p>
+      </div>
+      <div class="contact-adress">
+        <h3>
+          Informasi Perusahaan
+        </h3>
+        <p>
+          <span>Jl. Desa Combongan, Pandeyan, Jetis</span>
+          <span>Kec. Sukoharjo, Kab. Sukoharjo, Jawa Tengah 57511</span>
+          <span>Support: hrd@furniture.com</span>
+        </p>
+      </div>
+    </div>
+    </div>
+
+
+
+  <!-- Optional JavaScript -->
+  <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+  
+  <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+ 
+  <!-- Script Handler Animasi Slide Scroll, Login Admin & Integrasi Database Presensi Bulanan -->
+  <script>
+    const btnScrollStruk = document.getElementById('btn-scroll-struk');
+    const filterSelect = document.getElementById('filterKaryawan');
+    const loginBox = document.getElementById('admin-login-box');
+    const dashboardContent = document.getElementById('admin-dashboard-content');
+    const formLoginAdmin = document.getElementById('form-login-admin');
+    const adminUsernameInput = document.getElementById('adminUsername');
+    const adminPasswordInput = document.getElementById('adminPassword');
+    const alertLoginError = document.getElementById('alert-login-error');
+    const btnLogoutAdmin = document.getElementById('btn-logout-admin');
+
+    const ADMIN_USER = "admin";
+    const ADMIN_PASS = "admin";
+
+    function tentukanStatusKetepatan(item) {
+      const waktuStr = String(item.waktu || "");
+      const matchJam = waktuStr.match(/(\d{1,2})[.:](\d{2})/);
+      if (!matchJam) {
+        return item.status === "TERLAMBAT" || item.status === "TEPAT WAKTU"
+          ? item.status
+          : "TEPAT WAKTU";
+      }
+
+      const jam = parseInt(matchJam[1], 10);
+      const menit = parseInt(matchJam[2], 10);
+      const totalMenit = jam * 60 + menit;
+      const jenis = String(item.jenis || "").toLowerCase();
+
+      if (jenis.includes("pulang")) {
+        return totalMenit < 16 * 60 ? "TERLAMBAT" : "TEPAT WAKTU";
+      }
+
+      // Absen Masuk: 08:00 WIB + toleransi 15 menit (batas 08:15 WIB = 495 menit)
+      return totalMenit > 8 * 60 + 15 ? "TERLAMBAT" : "TEPAT WAKTU";
+    }
+
+    function cekStatusLoginAdmin() {
+      const sudahLogin = sessionStorage.getItem('adminLoggedIn') === 'true';
+      if (sudahLogin) {
+        loginBox.classList.add('d-none');
+        dashboardContent.classList.remove('d-none');
+        renderDashboardPresensi();
+      } else {
+        loginBox.classList.remove('d-none');
+        dashboardContent.classList.add('d-none');
+      }
+    }
+
+    // Animasi Smooth Slide Scroll saat tombol di Hero Header diklik
+    btnScrollStruk.addEventListener('click', function(e) {
+      e.preventDefault();
+      
+      const targetElement = document.getElementById('struk-section');
+      const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - 50;
+      
+      window.scrollTo({
+        top: targetPosition,
+        behavior: 'smooth'
+      });
+    });
+
+    formLoginAdmin.addEventListener('submit', function() {
+      const u = adminUsernameInput.value.trim();
+      const p = adminPasswordInput.value.trim();
+      if (u === ADMIN_USER && p === ADMIN_PASS) {
+        sessionStorage.setItem('adminLoggedIn', 'true');
+        alertLoginError.classList.add('d-none');
+        cekStatusLoginAdmin();
+      } else {
+        alertLoginError.classList.remove('d-none');
+      }
+    });
+
+    btnLogoutAdmin.addEventListener('click', function() {
+      sessionStorage.removeItem('adminLoggedIn');
+      adminPasswordInput.value = '';
+      cekStatusLoginAdmin();
+    });
+
+    function ambilSemuaDataPresensi() {
+      const riwayatJSON = localStorage.getItem('riwayatPresensiBulanan');
+      const singleDataJSON = localStorage.getItem('dataStrukPresensi');
+      const namaAktifStorage = (localStorage.getItem('namaKaryawan') || "").trim();
+      const nikAktifStorage = (localStorage.getItem('nikKaryawan') || "").trim();
+      const unitAktifStorage = (localStorage.getItem('unitKaryawan') || "").trim();
+
+      let semuaData = [];
+
+      if (riwayatJSON) {
+        const parsedRiwayat = JSON.parse(riwayatJSON);
+        if (Array.isArray(parsedRiwayat)) {
+          semuaData = parsedRiwayat;
+        }
+      } else if (singleDataJSON) {
+        const singleData = JSON.parse(singleDataJSON);
+        if (singleData && (singleData.nama || singleData.jenis || singleData.waktu)) {
+          semuaData.push(singleData);
+        }
+      }
+
+      return semuaData.map(item => {
+        const namaItem = (item.nama || namaAktifStorage || "Karyawan Furniture").trim();
+        const cocokDenganAktif = namaAktifStorage && namaItem.toLowerCase() === namaAktifStorage.toLowerCase();
+        const record = {
+          nama: namaItem,
+          nik: (item.nik || (cocokDenganAktif ? nikAktifStorage : "-") || "-").trim(),
+          unit: (item.unit || (cocokDenganAktif ? unitAktifStorage : "-") || "-").trim(),
+          jenis: item.jenis || "-",
+          waktu: item.waktu || "-",
+          lokasi: item.lokasi || "Jl. Desa Combongan Sukoharjo",
+          status: item.status || "TEPAT WAKTU"
+        };
+        record.status = tentukanStatusKetepatan(record);
+        return record;
+      });
+    }
+
+    function isiOpsiFilterKaryawan(semuaData) {
+      const nilaiTerpilih = filterSelect.value || "SEMUA";
+      const daftarNamaUnik = [...new Set(semuaData.map(item => item.nama))];
+
+      filterSelect.innerHTML = `<option value="SEMUA">Semua Karyawan (${semuaData.length})</option>`;
+      daftarNamaUnik.forEach(nama => {
+        const jumlahPerOrang = semuaData.filter(d => d.nama.toLowerCase() === nama.toLowerCase()).length;
+        const option = document.createElement('option');
+        option.value = nama;
+        option.textContent = `${nama} (${jumlahPerOrang})`;
+        filterSelect.appendChild(option);
+      });
+
+      if ([...filterSelect.options].some(opt => opt.value === nilaiTerpilih)) {
+        filterSelect.value = nilaiTerpilih;
+      } else {
+        filterSelect.value = "SEMUA";
+      }
+    }
+
+    function renderDashboardPresensi() {
+      const semuaData = ambilSemuaDataPresensi();
+      isiOpsiFilterKaryawan(semuaData);
+
+      const pilihanFilter = filterSelect.value;
+      const listData = pilihanFilter === "SEMUA"
+        ? semuaData
+        : semuaData.filter(item => item.nama.toLowerCase().trim() === pilihanFilter.toLowerCase().trim());
+
+      document.getElementById('strukNama').innerText = pilihanFilter === "SEMUA"
+        ? "SEMUA KARYAWAN"
+        : pilihanFilter.toUpperCase();
+
+      const identitasEl = document.getElementById('strukIdentitas');
+      if (pilihanFilter === "SEMUA") {
+        const unitUnik = [...new Set(semuaData.map(d => d.unit).filter(u => u && u !== "-"))];
+        identitasEl.innerText = unitUnik.length > 0 ? unitUnik.join(", ") : "ALL UNIT";
+      } else {
+        const dataOrang = listData[0] || {};
+        const nikTampil = dataOrang.nik && dataOrang.nik !== "-" ? dataOrang.nik : "-";
+        const unitTampil = dataOrang.unit && dataOrang.unit !== "-" ? dataOrang.unit : "-";
+        identitasEl.innerText = `${nikTampil} / ${unitTampil}`;
+      }
+
+      const tabelBody = document.getElementById('tabelRiwayatBody');
+
+      if (listData.length > 0) {
+        tabelBody.innerHTML = '';
+        listData.forEach((item, index) => {
+          const row = `
+            <tr>
+              <td>${index + 1}</td>
+              <td><strong>${item.nama}</strong></td>
+              <td>${item.nik}</td>
+              <td>${item.unit}</td>
+              <td>${item.jenis}</td>
+              <td>${item.waktu}</td>
+              <td>${item.lokasi}</td>
+              <td>${item.status}</td>
+            </tr>
+          `;
+          tabelBody.innerHTML += row;
+        });
+
+        document.getElementById('totalAbsenCount').innerText = listData.length;
+        document.getElementById('strukStatus').innerText = "TERCATAT";
+      } else {
+        tabelBody.innerHTML = `<tr><td colspan="8" class="text-center text-muted">Belum ada data presensi.</td></tr>`;
+        document.getElementById('totalAbsenCount').innerText = "0";
+        document.getElementById('strukStatus').innerText = "BELUM ADA DATA";
+      }
+    }
+
+    // Cek login & tampilkan database presensi bulanan di Dashboard Admin
+    document.addEventListener('DOMContentLoaded', function() {
+      cekStatusLoginAdmin();
+    });
+
+    // Update tampilan saat admin mengganti filter karyawan
+    filterSelect.addEventListener('change', function() {
+      renderDashboardPresensi();
+    });
+
+    // Reset Data Presensi Bulan Ini (Semua atau Karyawan Terfilter)
+    document.getElementById('btn-reset-data').addEventListener('click', function() {
+      const pilihanFilter = filterSelect.value;
+      const targetLabel = pilihanFilter === "SEMUA"
+        ? "SEMUA KARYAWAN"
+        : pilihanFilter;
+
+      if (confirm(`Apakah Anda yakin ingin mereset data presensi bulan ini untuk ${targetLabel}?`)) {
+        if (pilihanFilter === "SEMUA") {
+          localStorage.removeItem('riwayatPresensiBulanan');
+          localStorage.removeItem('dataStrukPresensi');
+        } else {
+          let riwayat = ambilSemuaDataPresensi();
+          riwayat = riwayat.filter(item => item.nama.toLowerCase().trim() !== pilihanFilter.toLowerCase().trim());
+          localStorage.setItem('riwayatPresensiBulanan', JSON.stringify(riwayat));
+
+          const singleDataJSON = localStorage.getItem('dataStrukPresensi');
+          if (singleDataJSON) {
+            const singleData = JSON.parse(singleDataJSON);
+            if (singleData.nama && singleData.nama.toLowerCase().trim() === pilihanFilter.toLowerCase().trim()) {
+              localStorage.removeItem('dataStrukPresensi');
+            }
+          }
+        }
+        location.reload();
+      }
+    });
+  </script>
+
+  </body>
+  
+</html>
